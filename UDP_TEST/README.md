@@ -15,17 +15,9 @@ To simulate the working of online candidate pipeline, we use a offline dump of f
 We stream the data to `lo` (127.0.0.1) and catch the packets being sent across using `run_cand_pipe`. 
 
 ## 2. Usage
+
+Run with UDP enabled: 
  
-```bash
-udp_stream 
-    <fredda_file> 
-    -n 27 
-    --port 5001 
-    --delay 0.01 
-
-```
-
-
 ```bash
 run_cand_pipe  
     --beams EXAMPLE/beam_positions_J1644.txt 
@@ -39,8 +31,37 @@ run_cand_pipe
     --udp 127.0.0.1:5001
 ```
 
+
+```bash
+udp_stream 
+    <fredda_file> 
+    -n 27 
+    --port 5001 
+    --delay 0.01 
+
+```
+
+Run locally on the file: 
+
+```bash
+run_cand_pipe
+    --beams EXAMPLE/beam_positions_J1644.txt
+    --catalog src/known_pulsars.npy
+    --radius 2
+    --dm-tol 0.1
+    --npy 1
+    --dt 0.911
+    --min-samples 2
+    -o cryo_pulsar_fake_non_UDP
+    -f EXAMPLE/cryo_fredda_cands_J1644.txt
+```
+
 ## 3. Verification
 
-Verifying if the output of UDP sniff and offline version is the same. 
+The verification can be made manually using `fredda_viewer`. 
+
+
+![non UDP clustering](FIGURES/Non_UDP_cands.png)
+![UDP clustering](FIGURES/UDP_cands.png)
 
 
