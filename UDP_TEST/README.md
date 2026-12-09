@@ -62,6 +62,8 @@ The verification can be made manually using `fredda_viewer`.
 
 
 ![non UDP clustering](../FIGURES/Non_UDP_cands.png)
-![UDP clustering](../FIGURES/UDP_cands.png)
+*Figure 1: non UDP clustered view with all cands from J1644-4559*
 
+![UDP clustering](../FIGURES/UDP_cands.png)
+*Figure 2: UDP clustered view with all cands from J1644-4559*
 
