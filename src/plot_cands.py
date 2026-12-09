@@ -32,6 +32,13 @@ def main():
                     type=int,
                     default=0,
                     help="Send candidates to `slack`")
+    p.add_argument("-c",
+                    "--comment",
+                    type=str,
+                    default="",
+                    help="Comment on the candidates")
+
+
 
 
     args = p.parse_args()
@@ -42,7 +49,8 @@ def main():
                                 args.window, 
                                 time_res=args.dt * 1e-3, 
                                 out_dir=args.out_dir, 
-                                slack=args.slack)
+                                slack=args.slack, 
+                                comment=args.comment)
 
 if __name__ == "__main__":
     main()

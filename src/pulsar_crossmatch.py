@@ -201,7 +201,7 @@ def crossmatch(
     return out
 
 
-def save_csv(path: str, result: np.ndarray):
+def save_csv(path: str, result: np.ndarray, write_header: bool = True):
     header = ",".join(result.dtype.names)
     header = "#"+header
     fmt = []
@@ -215,7 +215,7 @@ def save_csv(path: str, result: np.ndarray):
             fmt.append("%d")
         else:
             fmt.append("%.6f")
-    np.savetxt(path, result, fmt=",".join(fmt), header=header, comments="")
+    np.savetxt(path, result, fmt=",".join(fmt), header=header if write_header else "", comments="")
 
 
 def parse_args():

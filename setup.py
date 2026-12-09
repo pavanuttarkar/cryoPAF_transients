@@ -57,6 +57,7 @@ setup(
             "beam_con=src.beam_con:main",
             "plot_cands=src.plot_cands:main", 
             "frb_inject=src.injections.frb_injection:main"
+            "udp_stream=UDP_TEST.udp_stream:main"
         ],
     },
     include_package_data=True,

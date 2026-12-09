@@ -10,6 +10,9 @@ Checking the UDP streaming with the 127.0.0.0 locally, by simulating the fredda 
 ## 1. Overview
 
 To simulate the working of online candidate pipeline, we use a offline dump of fredda and send it to local machine to test the workings. 
+We stream the data to `lo` (127.0.0.1) and catch the packets being sent across using `run_cand_pipe`. 
+
+
 
 ## 2. Usage
 
