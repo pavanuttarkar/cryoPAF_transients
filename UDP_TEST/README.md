@@ -61,7 +61,7 @@ run_cand_pipe
 The verification can be made manually using `fredda_viewer`. 
 
 
-![non UDP clustering](FIGURES/Non_UDP_cands.png)
-![UDP clustering](FIGURES/UDP_cands.png)
+![non UDP clustering](../FIGURES/Non_UDP_cands.png)
+![UDP clustering](../FIGURES/UDP_cands.png)
 
 
