@@ -844,8 +844,8 @@ def plot_cands(cluster_file,
                      vmax=np.nanpercentile(disp, 99.5))
         ax[3].axvline(tpeak, color="tab:red", ls="--", lw=0.8, alpha=0.6)
         ax[3].set_xlim(time[0], time[-1])
-        ax[3].set_xlabel("Time (s)")
-        ax[3].set_ylabel("Frequency (MHz)")
+        ax[3].set_xlabel("Time (s)", fontsize=25)
+        ax[3].set_ylabel("Frequency (MHz)", fontsize=25)
         ax[2].sharex(ax[1])      # was ax[2].sharex(ax[2])
         ax[3].sharex(ax[1])
         ax[2].tick_params(labelbottom=False)
@@ -855,14 +855,14 @@ def plot_cands(cluster_file,
         ax[1].plot(time, series, color="k", lw=1.2)
         ax[1].axvline(tpeak, color="tab:red", ls="--", lw=0.8, alpha=0.6)
         ax[1].set_xlim(time[0], time[-1])
-        ax[1].set_ylabel("Amplitude")
+        ax[1].set_ylabel("Amplitude", fontsize=25)
         ax[1].tick_params(labelbottom=False)
 
         ax[2].imshow(trials.T, aspect="auto", origin="lower", cmap="viridis",
                      extent=[time[0], time[-1], dms[0], dms[-1]],
                      interpolation="nearest")
         ax[2].axhline(dm, color="w", ls=":", lw=0.6, alpha=0.5)
-        ax[2].set_ylabel(r"DM (pc cm$^{-3}$)")
+        ax[2].set_ylabel(r"DM (pc cm$^{-3}$)", fontsize=20)
         ax[2].set_xlabel("Time (s)")
 
 

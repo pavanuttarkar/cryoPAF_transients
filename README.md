@@ -56,24 +56,30 @@ pip install -e .
 ```bash
 # 1. One-off: fetch the ATNF catalogue and convert to a fast .npy file
 python query_psrcat.py --out known_pulsars.csv --npy-out known_pulsars.npy
- 
-# 2. Run the pipeline
+```
+
+```bash
+# 2. Run the pipeline. This will listen to any incoming packets from the UDP port given as the user input. 
+
+
+
 run_cand_pipe  \
-    --beams EXAMPLE/beam_positions_fredda.txt \
+    --beams EXAMPLE/beam_positions_J1644.txt \
     --catalog src/known_pulsars.npy \
     --radius 2 \
-    --dm-tol 0.2 \
-    --npy 1 \
-    -f cryo_fredda_cands.txt \
+    --dm-tol 0.1  \
+    --npy 1  \
     --dt 0.911 \
     --min-samples 2 \
-    -o cryo_pulsar
+    -o cryo_pulsar_fake_non_UDP \
+    -f EXAMPLE/cryo_fredda_cands_J1644.txt
+```
 
-# 3. Run the beam coincidencing
-beam_con.py \   
-    -f cryo_fredda_cands.txt_unique.txt
+```bash
+# 3. Plotting candidates and posting to slack
 
-# 4. Plotting candidates and posting to slack
+export SLACK_BOT_TOKEN=<token>
+
 plot_cands \
     -f cryo_fredda_cands.txt_unique.txt.beams_con \
     -fil CRYO_PULSAR/paf_261016_024337_B00.fil  \
