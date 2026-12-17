@@ -61,7 +61,7 @@ python query_psrcat.py --out known_pulsars.csv --npy-out known_pulsars.npy
 ```bash
 # 2. Run the pipeline. This will listen to any incoming packets from the UDP port given as the user input. 
 
-
+## If using a written file:
 
 run_cand_pipe  \
     --beams EXAMPLE/beam_positions_J1644.txt \
@@ -73,6 +73,21 @@ run_cand_pipe  \
     --min-samples 2 \
     -o cryo_pulsar_fake_non_UDP \
     -f EXAMPLE/cryo_fredda_cands_J1644.txt
+
+
+## If the packets are flowing from a UDP port:
+
+run_cand_pipe  \
+        --beams EXAMPLE/beam_positions_J1644.txt \ # BEAM POSITIONS
+        --catalog src/known_pulsars.npy \ #CATALOG
+        --radius 2 \
+        --dm-tol 0.1 \
+        --npy 1  \ # NUMPY FILE?
+        --dt 0.911 \ # TIME RESOLUTION 
+        --min-samples 2 \ # MIN SAMPLE FOR CLUSTERING
+        -o cryo_pulsar_fake \ # OUTPUT FILE DUMP
+        --udp 127.0.0.1:5001   \ # UDP PACKET
+
 ```
 
 ```bash
